@@ -213,6 +213,12 @@
 					to_chat(dropsnack, span_danger("\The [climber] drops down onto you, making you vanish into their [imminent_tummy]!"))
 					climber.visible_message(span_warning("\The [climber] drops down onto [dropsnack] as they come down the ladder, making them vanish with their [imminent_tummy]!"), span_danger("You drop down onto [dropsnack] as you come down from the ladder, making them vanish into your [imminent_tummy]!"))
 				climber.begin_instant_nom(climber, dropsnack, climber, imminent_tummy)
+			if(!A.CanPass(M, M.loc, 1.5, 0))
+				to_chat(M, span_notice("\The [A] is blocking \the [src]."))
+				return FALSE
+		if(egg_interdict(M, T))
+			return
+		return M.forceMove(T) //VOREStation Edit - Fixes adminspawned ladders
 
 /obj/structure/ladder/CanPass(obj/mover, turf/source, height, airflow)
 	return airflow || !density
